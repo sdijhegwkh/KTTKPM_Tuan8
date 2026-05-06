@@ -6,6 +6,8 @@ const tourSchema = new mongoose.Schema(
     destination: String,
     price: Number,
     description: String,
+    duration: String,     
+    image: String,         
     availableSlots: Number,
   },
   { timestamps: true }
