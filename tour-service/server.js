@@ -8,31 +8,51 @@ const Tour = require("./tour");
 dotenv.config();
 
 const app = express();
+
 app.use(cors());
 app.use(express.json());
 
-// connect DB
+/* =========================
+   CONNECT DATABASE
+========================= */
+
 connectDB();
 
+/* =========================
+   GET ALL TOURS
+========================= */
 
-// =====================
-// GET /tours
-// =====================
 app.get("/tours", async (req, res) => {
-  const tours = await Tour.find();
-  res.json({
-    success: true,
-    data: tours,
-  });
+  try {
+
+    const tours = await Tour.find();
+
+    return res.json({
+      success: true,
+      data: tours,
+    });
+
+  } catch (error) {
+
+    console.log(error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Cannot fetch tours",
+    });
+  }
 });
 
+/* =========================
+   GET TOUR DETAIL
+========================= */
 
-// =====================
-// GET /tours/:id
-// =====================
 app.get("/tours/:id", async (req, res) => {
   try {
-    const tour = await Tour.findById(req.params.id);
+
+    const tour = await Tour.findById(
+      req.params.id
+    );
 
     if (!tour) {
       return res.status(404).json({
@@ -41,21 +61,30 @@ app.get("/tours/:id", async (req, res) => {
       });
     }
 
-    res.json({
+    return res.json({
       success: true,
       data: tour,
     });
-  } catch (err) {
-    res.status(500).json({
+
+  } catch (error) {
+
+    console.log(error);
+
+    return res.status(500).json({
       success: false,
-      message: "Invalid ID",
+      message: "Invalid tour ID",
     });
   }
 });
 
+/* =========================
+   START SERVER
+========================= */
 
-// =====================
-const PORT = process.env.PORT || 8082;
-app.listen(PORT, () => {
-  console.log(`Tour Service running on port ${PORT}`);
+const PORT = process.env.PORT || 3002;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(
+    `🚀 Tour Service running on port ${PORT}`
+  );
 });

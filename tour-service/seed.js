@@ -12,17 +12,36 @@ const seedTours = async () => {
 
     await Tour.insertMany([
       {
-        name: "Da Lat Chill",
-        destination: "Da Lat",
-        price: 120,
-        description: "Tour nghỉ dưỡng Đà Lạt 3 ngày 2 đêm",
+        name: "Tour Đà Nẵng - Hội An",
+        destination: "Đà Nẵng - Hội An",
+        price: 4500000,
+        description:
+          "Khám phá vẻ đẹp cổ kính của Hội An và sự hiện đại của Đà Nẵng trong 4 ngày.",
+        duration: "4 Ngày",
+        image:
+          "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&q=80&w=800",
         availableSlots: 20,
       },
       {
-        name: "Phu Quoc Luxury",
-        destination: "Phu Quoc",
-        price: 300,
-        description: "Resort 5 sao biển xanh cát trắng",
+        name: "Tour Phú Quốc - Đảo Ngọc",
+        destination: "Phú Quốc",
+        price: 5500000,
+        description:
+          "Tận hưởng kỳ nghỉ dưỡng tuyệt vời tại hòn đảo ngọc Phú Quốc với làn nước xanh biếc.",
+        duration: "3 Ngày",
+        image:
+          "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&q=80&w=800",
+        availableSlots: 15,
+      },
+      {
+        name: "Tour Sa Pa - Fansipan",
+        destination: "Sa Pa",
+        price: 3200000,
+        description:
+          "Chinh phục nóc nhà Đông Dương và khám phá bản sắc văn hóa vùng cao Tây Bắc.",
+        duration: "2 Ngày",
+        image:
+          "https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&q=80&w=800",
         availableSlots: 10,
       },
     ]);
